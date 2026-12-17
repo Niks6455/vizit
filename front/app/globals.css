@@ -1,256 +1,199 @@
 @import "tailwindcss";
 
-:root {
-  --background: #050505;
-  --foreground: #f2f2f2;
-  --muted: rgba(242, 242, 242, 0.68);
-  --muted-2: rgba(242, 242, 242, 0.46);
-  --card: rgba(255, 255, 255, 0.04);
-  --card-border: rgba(255, 255, 255, 0.1);
-  --accent: #91ff00;
-  --accent-soft: rgba(145, 255, 0, 0.18);
-}
+@theme {
+  /*
+   * Single-accent design: swap --color-accent (and -soft) to retheme
+   * the whole site. Alternative accent: electric tangerine #FF5C1A.
+   */
+  --color-base: #0f0e0c;
+  --color-surface: #171511;
+  --color-surface-2: #201d18;
+  --color-border: #2b2722;
+  --color-text: #f2efe8;
+  /* Keep muted light enough on dark surfaces (FAQ answers, body copy). */
+  --color-muted: #d2ccc2;
+  --color-accent: #d6ff3f;
+  --color-accent-soft: rgb(214 255 63 / 12%);
+  --color-accent-ink: #0f0e0c;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-body-face);
-  --font-display: var(--font-display-face);
-  --font-mono: var(--font-mono-face);
+  --font-display: var(--font-bricolage), var(--font-cyrillic);
+  --font-sans: var(--font-instrument), var(--font-cyrillic);
+  --font-mono: var(--font-jetbrains);
+
+  --text-display: clamp(3.5rem, 14.5vw, 15rem);
+  --text-mega: clamp(3rem, 12vw, 12rem);
+  --text-h2: clamp(2.25rem, 5.5vw, 5rem);
+  --text-h3: clamp(1.375rem, 2.5vw, 2rem);
+
+  --spacing-section: clamp(6rem, 12vh, 10rem);
+
+  --radius-card: 1.25rem;
 }
 
 html {
   scroll-behavior: smooth;
-  /* sticky header offset for anchor jumps */
-  scroll-padding-top: 76px;
+  -webkit-font-smoothing: antialiased;
 }
 
-@media (max-width: 767px) {
-  html {
-    scroll-padding-top: 60px;
-  }
+/* Display and sans faces have no Cyrillic; switch the whole page to Manrope. */
+html[lang="ru"] {
+  --font-display: var(--font-cyrillic), var(--font-bricolage);
+  --font-sans: var(--font-cyrillic), var(--font-instrument);
+}
+
+/* Lenis owns scrolling when active; avoid double-smoothing */
+html.lenis {
+  scroll-behavior: auto;
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family:
-    var(--font-sans),
-    system-ui,
-    -apple-system,
-    Segoe UI,
-    Roboto,
-    Arial,
-    sans-serif;
-  overflow-x: hidden;
+  background: var(--color-base);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  overflow-x: clip;
 }
 
-h1,
-h2 {
-  font-family:
-    var(--font-display),
-    var(--font-sans),
-    system-ui,
-    -apple-system,
-    Segoe UI,
-    Roboto,
-    Arial,
-    sans-serif;
+/* Force readable muted copy — some FAQ / details paths were resolving
+   text-muted to near-black in the cascade. */
+@layer utilities {
+  .text-muted {
+    color: var(--color-muted) !important;
+  }
+}
+
+/* FAQ answers: Tailwind color utilities were losing the cascade inside
+   <details> in this build; pin an explicit readable color. */
+#faq details p {
+  color: color-mix(in oklab, var(--color-text) 88%, transparent) !important;
 }
 
 ::selection {
-  background: var(--accent-soft);
-  color: var(--foreground);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 
-/* Reveal motion is applied via JS (inline styles + WAAPI).
-   Do NOT hide content with CSS — React re-renders wipe data-* flags
-   and used to leave whole sections stuck at opacity: 0. */
-[data-reveal],
-[data-reveal-card],
-[data-hero] {
-  will-change: opacity, transform, filter;
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-[data-underline] {
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 900ms cubic-bezier(0.2, 0.9, 0.2, 1);
+/* SplitText line masks */
+.split-line-mask {
+  overflow: hidden;
 }
 
-[data-underline][data-revealed="true"] {
-  transform: scaleX(1);
+/* Outlined display type (hero second line, watermarks, big CTA) */
+.text-outline {
+  -webkit-text-stroke: 1.5px var(--color-muted);
+  color: transparent;
+}
+.text-outline-accent {
+  -webkit-text-stroke: 1.5px var(--color-accent);
+  color: transparent;
+}
+.text-outline-faint {
+  -webkit-text-stroke: 1px var(--color-border);
+  color: transparent;
 }
 
-@keyframes accentPulse {
-  0% {
-    opacity: 0.55;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    opacity: 0.9;
-    transform: translate3d(0, -4px, 0) scale(1.03);
-  }
-  100% {
-    opacity: 0.55;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
+/* Giant contact CTA: outline that floods with lime on hover */
+.cta-flood {
+  -webkit-text-stroke: 1.5px var(--color-accent);
+  color: transparent;
+  transition: color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cta-flood:hover,
+.cta-flood:focus-visible {
+  color: var(--color-accent);
 }
 
-[data-accent-glow] {
-  animation: accentPulse 3.2s ease-in-out infinite;
+/* Sliding underline for inline links */
+.link-underline {
+  background-image: linear-gradient(var(--color-accent), var(--color-accent));
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-underline:hover {
+  background-size: 100% 1px;
 }
 
-@keyframes modalBackdropIn {
+/* Hide native cursor only while the custom cursor is mounted (fine pointers) */
+body[data-custom-cursor="true"] {
+  cursor: none;
+}
+body[data-custom-cursor="true"] a,
+body[data-custom-cursor="true"] button {
+  cursor: none;
+}
+
+/* Preloader is gated behind JS so no-JS visitors never get stuck under it */
+.preloader {
+  display: none;
+  clip-path: inset(0 0 0% 0);
+}
+.js .preloader {
+  display: flex;
+}
+.js.skip-preloader .preloader {
+  display: none;
+}
+
+/* Timeline node lit state (toggled by ScrollTrigger) */
+.node-active {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  box-shadow: 0 0 12px rgb(214 255 63 / 50%);
+  transition: all 0.4s ease;
+}
+
+/* Skills orbit — center content swap */
+@keyframes skill-fade {
   from {
     opacity: 0;
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
+    transform: translateY(0);
+  }
+}
+.skill-fade {
+  animation: skill-fade 420ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-fade {
+    animation: none;
   }
 }
 
-@keyframes modalPanelIn {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 10px, 0) scale(0.98);
-    filter: blur(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-    filter: blur(0);
-  }
+/* Animated film grain */
+@keyframes grain-shift {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  20% { transform: translate(-15%, 5%); }
+  30% { transform: translate(7%, -25%); }
+  40% { transform: translate(-5%, 25%); }
+  50% { transform: translate(-15%, 10%); }
+  60% { transform: translate(15%, 0%); }
+  70% { transform: translate(0%, 15%); }
+  80% { transform: translate(3%, -35%); }
+  90% { transform: translate(-10%, 10%); }
 }
-
-@keyframes modalBackdropOut {
-  from {
-    opacity: 1;
+@media (prefers-reduced-motion: no-preference) {
+  .grain {
+    animation: grain-shift 8s steps(10) infinite;
   }
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes modalPanelOut {
-  from {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-    filter: blur(0);
-  }
-  to {
-    opacity: 0;
-    transform: translate3d(0, 8px, 0) scale(0.985);
-    filter: blur(8px);
-  }
-}
-
-.modal-backdrop[data-state="enter"] {
-  animation: modalBackdropIn 220ms ease-out both;
-}
-
-.modal-panel[data-state="enter"] {
-  animation: modalPanelIn 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-.modal-backdrop[data-state="exit"] {
-  animation: modalBackdropOut 180ms ease-in both;
-}
-
-.modal-panel[data-state="exit"] {
-  animation: modalPanelOut 220ms ease-in both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  [data-reveal],
-  [data-reveal-card],
-  [data-hero] {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-  }
-  [data-underline] {
-    transform: scaleX(1) !important;
-    transition: none;
-  }
-  [data-accent-glow] {
-    animation: none;
-  }
-  .modal-backdrop,
-  .modal-panel {
-    animation: none;
-  }
-  .modal-backdrop[data-state="exit"],
-  .modal-panel[data-state="exit"] {
-    animation: none;
-  }
-}
-
-/* Subtle background grid + glow */
-body::before {
-  content: "";
-  position: fixed;
-  inset: -40vh -20vw;
-  pointer-events: none;
-  z-index: -1;
-  background:
-    radial-gradient(
-      800px 420px at 20% 10%,
-      rgba(145, 255, 0, 0.18),
-      transparent 60%
-    ),
-    radial-gradient(
-      700px 520px at 80% 20%,
-      rgba(255, 255, 255, 0.08),
-      transparent 62%
-    ),
-    linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.04),
-      rgba(255, 255, 255, 0) 38%
-    ),
-    repeating-linear-gradient(
-      to right,
-      rgba(255, 255, 255, 0.05) 0px,
-      rgba(255, 255, 255, 0.05) 1px,
-      transparent 1px,
-      transparent 120px
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.04) 0px,
-      rgba(255, 255, 255, 0.04) 1px,
-      transparent 1px,
-      transparent 120px
-    );
-  opacity: 0.55;
-  filter: saturate(1.1);
-}
-
-/* Better focus */
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* Scrollbar */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(145, 255, 0, 0.35) rgba(255, 255, 255, 0.06);
-}
-
-::-webkit-scrollbar {
-  height: 10px;
-  width: 10px;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(145, 255, 0, 0.28);
-  border-radius: 999px;
-  border: 2px solid rgba(255, 255, 255, 0.06);
-}
-::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.04);
 }

@@ -169,6 +169,25 @@ const profileEn: Profile = {
       links: [{ label: "Website", href: "https://smartplayer.ru/" }],
     },
     {
+      name: "SportCut",
+      description:
+        "Desktop sports video editor — clip cutting, live tagging, telestration, and AI tracking modules.",
+      href: "https://sportcut.youchip.pro",
+      details:
+        "Product for coaches and academies: load or capture match video, tag events with custom collections and hotkeys, cut clips into playlists or films, draw telestration overlays (zones, arrows, shapes, text), and export clips plus reports (PDF / CSV / Excel / XML). Worked on editor workflows, telestration tools, organizer/playlist UX, and AI-assisted tracking / markup modules used in football and hockey analysis.",
+      stack: [
+        "TypeScript",
+        "Electron",
+        "React",
+        "Canvas",
+        "Node.js",
+        "Video",
+        "AI Tracking",
+      ],
+      images: ["/images/sportcutFirst.png", "/images/sportcutSecond.png"],
+      links: [{ label: "Website", href: "https://sportcut.youchip.pro" }],
+    },
+    {
       name: "Hantico",
       description:
         "CRM platform for taxi fleets and platform employment — UI, API, and data flows.",
@@ -379,6 +398,25 @@ const profileRu: Profile = {
       ],
       images: ["/images/smartplayerFirst.png"],
       links: [{ label: "Сайт", href: "https://smartplayer.ru/" }],
+    },
+    {
+      name: "SportCut",
+      description:
+        "Десктопный видеоредактор для спорта — нарезка клипов, лайв-разметка, телестрация и AI-трекинг.",
+      href: "https://sportcut.youchip.pro",
+      details:
+        "Продукт для тренеров и академий: загрузка и захват матчевого видео, тегирование событий через коллекции и горячие клавиши, нарезка клипов в плейлисты или фильм, телестрация (зоны, стрелки, фигуры, текст) и экспорт клипов и отчётов (PDF / CSV / Excel / XML). Работал над сценариями редактора, инструментами телестрации, органайзером/плейлистами и модулями AI-трекинга / разметки для анализа футбола и хоккея.",
+      stack: [
+        "TypeScript",
+        "Electron",
+        "React",
+        "Canvas",
+        "Node.js",
+        "Video",
+        "AI Tracking",
+      ],
+      images: ["/images/sportcutFirst.png", "/images/sportcutSecond.png"],
+      links: [{ label: "Сайт", href: "https://sportcut.youchip.pro" }],
     },
     {
       name: "Hantico",
