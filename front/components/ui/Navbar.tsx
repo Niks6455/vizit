@@ -125,27 +125,30 @@ export function Navbar() {
           </MagneticButton>
         </div>
 
-        {/* Mobile toggle */}
-        <button
-          type="button"
-          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
-          aria-expanded={open}
-          aria-label={open ? ui.nav.closeMenu : ui.nav.openMenu}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span
-            className={clsx(
-              "h-px w-6 bg-text transition-transform duration-300",
-              open && "translate-y-[3.5px] rotate-45",
-            )}
-          />
-          <span
-            className={clsx(
-              "h-px w-6 bg-text transition-transform duration-300",
-              open && "-translate-y-[3.5px] -rotate-45",
-            )}
-          />
-        </button>
+        {/* Mobile: language always visible + menu */}
+        <div className="flex items-center gap-3 md:hidden">
+          <LocaleToggle className="rounded-full border border-border/80 bg-surface/70 px-3 py-1.5 backdrop-blur-sm" />
+          <button
+            type="button"
+            className="flex h-10 w-10 flex-col items-center justify-center gap-1.5"
+            aria-expanded={open}
+            aria-label={open ? ui.nav.closeMenu : ui.nav.openMenu}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span
+              className={clsx(
+                "h-px w-6 bg-text transition-transform duration-300",
+                open && "translate-y-[3.5px] rotate-45",
+              )}
+            />
+            <span
+              className={clsx(
+                "h-px w-6 bg-text transition-transform duration-300",
+                open && "-translate-y-[3.5px] -rotate-45",
+              )}
+            />
+          </button>
+        </div>
       </nav>
 
       {/* Mobile overlay menu */}
@@ -181,7 +184,14 @@ export function Navbar() {
             open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0",
           )}
         >
-          <LocaleToggle />
+          <MagneticButton
+            href="#contact"
+            variant="outline"
+            className="px-5 py-2.5 text-xs"
+            onClick={() => setOpen(false)}
+          >
+            {ui.nav.cta}
+          </MagneticButton>
         </div>
       </div>
     </header>
