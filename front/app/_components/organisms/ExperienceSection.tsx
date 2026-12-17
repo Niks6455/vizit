@@ -1,12 +1,18 @@
 "use client";
 
-import type { Profile } from "../../_data/profile";
+import { useLocale } from "../../_i18n/LocaleProvider";
 import { Card } from "../molecules/Card";
 import { Section } from "../molecules/Section";
 
-export function ExperienceSection({ profile }: { profile: Profile }) {
+export function ExperienceSection() {
+  const { profile, t } = useLocale();
+
   return (
-    <Section id="experience" eyebrow="Карьерный путь" title="Опыт">
+    <Section
+      id="experience"
+      eyebrow={t.experience.eyebrow}
+      title={t.experience.title}
+    >
       <div className="space-y-5">
         {profile.experience.map((e) => (
           <Card key={`${e.period}-${e.company}`} className="p-5 sm:p-6 md:p-7">
@@ -42,4 +48,3 @@ export function ExperienceSection({ profile }: { profile: Profile }) {
     </Section>
   );
 }
-

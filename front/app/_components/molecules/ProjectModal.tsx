@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { ProfileProject } from "../../_data/profile";
+import { useLocale } from "../../_i18n/LocaleProvider";
 import { assetUrl } from "../../_utils/basePath";
 import { Chip } from "../atoms/Chip";
 import { ImageLightbox } from "./ImageLightbox";
@@ -17,6 +18,7 @@ export function ProjectModal({
   open: boolean;
   onClose: () => void;
 }) {
+  const { t } = useLocale();
   const [zoomSrc, setZoomSrc] = useState<string | null>(null);
 
   useEffect(() => {
@@ -38,7 +40,7 @@ export function ProjectModal({
           </div>
 
           <p className="mt-5 text-[14px] leading-8 text-(--muted)">
-            Стек проекта:
+            {t.projectModal.stack}
           </p>
           {project.stack?.length ? (
             <div className="flex flex-wrap gap-2">
@@ -51,7 +53,7 @@ export function ProjectModal({
           {project.links?.length ? (
             <div className="mt-7">
               <div className="text-[12px] tracking-[0.18em] text-(--muted-2)">
-                LINKS
+                {t.projectModal.links}
               </div>
               <div className="mt-3 grid grid-cols-1 gap-2">
                 {project.links.map((l) => (
@@ -63,9 +65,13 @@ export function ProjectModal({
                     className="flex items-center justify-between rounded-xl border border-[rgba(255,255,255,0.10)] bg-[rgba(255,255,255,0.03)] px-4 py-3 text-[14px] text-foreground transition-colors hover:bg-[rgba(255,255,255,0.06)]"
                   >
                     <span className="text-(--muted)">{l.label}</span>
-                    <span className="font-medium flex items-center gap-2">
+                    <span className="flex items-center gap-2 font-medium">
                       {formatHost(l.href)}
-                      <img src={assetUrl("/icons/arrow.svg")} alt="arrow-right" className="w-5 h-5" />
+                      <img
+                        src={assetUrl("/icons/arrow.svg")}
+                        alt=""
+                        className="h-5 w-5"
+                      />
                     </span>
                   </a>
                 ))}
@@ -76,7 +82,7 @@ export function ProjectModal({
 
         <div className="md:col-span-5">
           <div className="text-[12px] tracking-[0.18em] text-(--muted-2)">
-            PREVIEW
+            {t.projectModal.preview}
           </div>
           <div className="mt-3 space-y-3">
             {images.map((src, idx) => (
@@ -88,7 +94,7 @@ export function ProjectModal({
                   type="button"
                   onClick={() => setZoomSrc(src)}
                   className="group relative block w-full cursor-zoom-in"
-                  aria-label="Увеличить изображение"
+                  aria-label={t.projectModal.zoomAria}
                 >
                   <Image
                     src={src}
@@ -99,7 +105,7 @@ export function ProjectModal({
                   />
                   <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.35),transparent_55%)] opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
                   <div className="pointer-events-none absolute bottom-3 right-3 rounded-full border border-[rgba(255,255,255,0.14)] bg-[rgba(5,5,5,0.55)] px-3 py-1 text-[12px] text-foreground opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover:opacity-100">
-                    увеличить
+                    {t.projectModal.zoom}
                   </div>
                 </button>
               </div>

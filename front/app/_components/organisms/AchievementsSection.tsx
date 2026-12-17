@@ -1,12 +1,18 @@
 "use client";
 
-import type { Profile } from "../../_data/profile";
+import { useLocale } from "../../_i18n/LocaleProvider";
 import { Card } from "../molecules/Card";
 import { Section } from "../molecules/Section";
 
-export function AchievementsSection({ profile }: { profile: Profile }) {
+export function AchievementsSection() {
+  const { profile, t } = useLocale();
+
   return (
-    <Section id="achievements" eyebrow="Успехи" title="Достижения">
+    <Section
+      id="achievements"
+      eyebrow={t.achievements.eyebrow}
+      title={t.achievements.title}
+    >
       <Card className="p-5 sm:p-6 md:p-7">
         <ul
           data-stagger

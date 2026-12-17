@@ -1,12 +1,14 @@
 "use client";
 
-import type { Profile } from "../../_data/profile";
+import { useLocale } from "../../_i18n/LocaleProvider";
 import { reachGoal } from "../../_lib/mailRuPixel";
 import { assetUrl } from "../../_utils/basePath";
 import { Card } from "../molecules/Card";
 import { LinkButton } from "../atoms/LinkButton";
 
-export function Hero({ profile }: { profile: Profile }) {
+export function Hero() {
+  const { profile, t } = useLocale();
+
   return (
     <div className="relative">
       <div
@@ -33,7 +35,7 @@ export function Hero({ profile }: { profile: Profile }) {
           <div className="text-[16px] text-(--muted)">{profile.title}</div>
           <span className="text-(--muted-2)">/</span>
           <div className="text-[16px] text-(--muted) sm:whitespace-nowrap">
-            React · Next · Vue · Nuxt · TypeScript
+            {t.hero.stackLine}
           </div>
         </div>
         <div className="mt-6">
@@ -54,9 +56,11 @@ export function Hero({ profile }: { profile: Profile }) {
         </div>
 
         <div data-hero data-stagger className="mt-7 flex flex-wrap gap-3">
-          <LinkButton href="#projects" arrowVariant="black">Смотреть проекты</LinkButton>
+          <LinkButton href="#projects" arrowVariant="black">
+            {t.hero.viewProjects}
+          </LinkButton>
           <LinkButton href="#contacts" variant="ghost">
-            Связаться
+            {t.hero.contact}
           </LinkButton>
           <a
             target="_blank"
@@ -65,11 +69,11 @@ export function Hero({ profile }: { profile: Profile }) {
             onClick={() => reachGoal("rejume")}
             className="inline-flex h-11 items-center justify-center rounded-full border border-[rgba(145,255,0,0.25)] bg-[rgba(145,255,0,0.08)] px-5 text-[14px] font-medium text-foreground transition-colors hover:bg-[rgba(145,255,0,0.12)]"
           >
-            Резюме (PDF)
+            {t.hero.resume}
           </a>
           <div className="ml-auto flex items-center gap-2 text-[12px] text-(--muted-2) max-sm:hidden">
             <span className="inline-block h-[6px] w-[6px] rounded-full bg-(--accent) opacity-70" />
-            open to work
+            {t.hero.openToWork}
           </div>
         </div>
       </Card>

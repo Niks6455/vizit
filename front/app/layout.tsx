@@ -23,9 +23,9 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Никита Капылов — Front-end Developer",
+  title: "Nikita Kapylov — Full-stack Developer",
   description:
-    "Сайт-визитка: Front-end разработчик (React/Next.js). Проекты, опыт, стек и контакты.",
+    "Portfolio: Full-stack developer (Node.js, Express, Sequelize, PostgreSQL, MongoDB, React/Next.js). Projects, experience, stack, and contacts.",
   icons: {
     icon: "/favicon.png",
   },
@@ -37,7 +37,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="ru">
+    <html lang="en">
       <body
         className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}
       >

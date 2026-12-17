@@ -1,8 +1,10 @@
 "use client";
 
-import type { Profile } from "../../_data/profile";
+import { useLocale } from "../../_i18n/LocaleProvider";
 
-export function SiteFooter({ profile }: { profile: Profile }) {
+export function SiteFooter() {
+  const { profile } = useLocale();
+
   return (
     <footer className="pt-8 text-center text-[12px] text-(--muted-2)">
       <span className="text-foreground">{profile.name}</span>{" "}
