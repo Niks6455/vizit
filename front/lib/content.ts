@@ -146,7 +146,7 @@ export const timeline: TimelineEntry[] = [
     start: "Mar 2025",
     end: "Nov 2025",
     year: "2025",
-    description: "Taxi-fleet aggregator — client, API, and data flows.",
+    description: "Web interface for a taxi-fleet aggregator.",
     bullets: [...hantico.bullets],
   },
   {

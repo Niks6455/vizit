@@ -350,7 +350,7 @@ const experienceRu: { location: string; start: string; end: string; description:
     location: "Удалённо · Таганрог",
     start: "Март 2025",
     end: "Ноябрь 2025",
-    description: "Агрегатор таксопарков — клиент, API и потоки данных.",
+    description: "Веб-интерфейс агрегатора для таксопарков.",
   },
   {
     location: "Таганрог",

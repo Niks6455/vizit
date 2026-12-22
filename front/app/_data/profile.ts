@@ -109,11 +109,11 @@ const profileEn: Profile = {
     {
       period: "Mar 2025 — Nov 2025",
       company: "Hantico",
-      title: "Full-stack Developer",
+      title: "Frontend Developer",
       bullets: [
-        "Building a taxi-fleet aggregator platform across client and server layers.",
+        "Built the frontend for a taxi-fleet aggregator.",
         "Yandex API integrations: auth flows, data exchange, and order monitoring.",
-        "REST endpoints and data models for fleets, drivers, and order pipelines.",
+        "Connected fleet, driver, and order interfaces to REST APIs.",
         "Corporate landings plus UI performance work and test coverage.",
       ],
     },
@@ -340,11 +340,11 @@ const profileRu: Profile = {
     {
       period: "Март 2025 — Ноябрь 2025",
       company: "Hantico",
-      title: "Full-stack Developer",
+      title: "Фронтенд-разработчик",
       bullets: [
-        "Разработка платформы-агрегатора для таксопарков — клиент и серверная часть.",
+        "Разрабатывал клиентскую часть агрегатора для таксопарков.",
         "Интеграции с API Яндекса: авторизация, обмен данными, мониторинг заказов.",
-        "REST-эндпоинты и модели данных для парков, водителей и цепочек заказов.",
+        "Подключал интерфейсы управления парками, водителями и заказами к REST API.",
         "Корпоративные лендинги, оптимизация UI и покрытие кода тестами.",
       ],
     },
